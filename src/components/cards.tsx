@@ -10,11 +10,11 @@ export function ProgramFeature({ program, flip }: { program: Program; flip?: boo
   return (
     <article
       id={program.slug}
-      className="grid scroll-mt-24 items-center gap-8 rounded-[2rem] border border-line bg-white p-5 shadow-card sm:p-8 lg:grid-cols-2 lg:gap-12"
+      className="grid scroll-mt-24 items-center gap-6 rounded-[2rem] border border-line bg-white p-4 shadow-card sm:gap-8 sm:p-8 lg:grid-cols-2 lg:gap-12"
     >
       <Photo caption={program.photo} tone={a.tone} className={cx("aspect-[4/3]", flip && "lg:order-2")} />
       <div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <span className="font-display text-4xl font-bold text-line">{program.number}</span>
           <span className={cx("rounded-full px-3 py-1 text-xs font-semibold", a.chip)}>{program.focus}</span>
         </div>

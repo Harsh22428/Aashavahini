@@ -19,7 +19,7 @@ export default function Home() {
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-50 via-white to-white">
         <div aria-hidden className="absolute -top-32 -right-24 size-[28rem] rounded-full bg-sun-400/20 blur-3xl" />
         <div aria-hidden className="absolute top-1/2 -left-40 size-96 rounded-full bg-brand-400/10 blur-3xl" />
-        <Container className="relative grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_1fr] lg:py-24">
+        <Container className="relative grid items-center gap-10 py-10 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-12 lg:py-24">
           <div>
             <Eyebrow className="mb-4">{site.tagline}</Eyebrow>
             <h1 className="text-4xl font-semibold leading-[1.1] sm:text-5xl lg:text-[3.4rem]">
@@ -27,7 +27,7 @@ export default function Home() {
               <span className="text-sun-600">educated</span> and empowered communities.
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{site.description}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
               <ButtonLink href="/programs" variant="secondary" arrow>
                 Explore Our Programs
               </ButtonLink>
@@ -35,16 +35,16 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Tablet: one compact row of photos */}
-          <div className="hidden grid-cols-4 gap-3 sm:grid lg:hidden">
-            <Photo caption="Children studying" tone="navy" className="aspect-[3/4]" />
-            <Photo caption="Volunteers with children" tone="brand" className="aspect-[3/4]" />
-            <Photo caption="Health activity" tone="sun" className="aspect-[3/4]" />
-            <Photo caption="Food distribution" tone="sun" className="aspect-[3/4]" />
+          {/* Phone & tablet: compact grid of photos */}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:hidden">
+            <Photo caption="Children studying" tone="navy" className="aspect-square sm:aspect-[3/4]" />
+            <Photo caption="Volunteers with children" tone="brand" className="aspect-square sm:aspect-[3/4]" />
+            <Photo caption="Health activity" tone="sun" className="aspect-square sm:aspect-[3/4]" />
+            <Photo caption="Food distribution" tone="sun" className="aspect-square sm:aspect-[3/4]" />
           </div>
 
-          {/* Phone and laptop: collage */}
-          <div className="grid grid-cols-2 gap-3 sm:hidden sm:gap-4 lg:grid">
+          {/* Laptop: collage */}
+          <div className="hidden grid-cols-2 gap-4 lg:grid">
             <Photo caption="Children studying" tone="navy" priority className="aspect-[4/5]" />
             <div className="grid gap-3 pt-10 sm:gap-4">
               <Photo caption="Volunteers with children" tone="brand" className="aspect-square" />
@@ -83,7 +83,7 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <Photo caption="A natural community interaction" tone="brand" className="aspect-[4/3] lg:h-full lg:aspect-auto lg:min-h-[28rem]" />
+          <Photo caption="A natural community interaction" tone="brand" className="hidden aspect-[4/3] sm:flex lg:h-full lg:aspect-auto lg:min-h-[28rem]" />
         </div>
       </Section>
 
@@ -104,7 +104,7 @@ export default function Home() {
 
       {/* 4. Impact teaser */}
       <Section>
-        <div className="grid items-center gap-10 rounded-[2rem] bg-gradient-to-br from-navy-900 to-navy-800 p-8 text-white sm:p-12 lg:grid-cols-[1.3fr_1fr]">
+        <div className="grid items-center gap-8 rounded-[2rem] bg-gradient-to-br from-navy-900 to-navy-800 p-6 text-white sm:gap-10 sm:p-12 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <Eyebrow className="text-sun-400">Our Impact</Eyebrow>
             <h2 className="mt-3 text-3xl font-semibold text-white sm:text-4xl">Impact is more than a number.</h2>
@@ -165,7 +165,7 @@ export default function Home() {
         <Container className="flex flex-col items-center gap-6 py-16 text-center">
           <h2 className="max-w-2xl text-3xl font-semibold sm:text-4xl">Support a Life. Strengthen a Community.</h2>
           <p className="max-w-xl text-lg text-muted">Your contribution can help us turn compassion into meaningful action.</p>
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="grid w-full gap-3 sm:flex sm:w-auto sm:flex-wrap sm:justify-center">
             <ButtonLink href="/donate">Donate Now</ButtonLink>
             <ButtonLink href="/get-involved/volunteer" variant="outline">
               Become a Volunteer

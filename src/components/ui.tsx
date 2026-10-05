@@ -38,7 +38,7 @@ export function Section({
     <section
       id={id}
       className={cx(
-        "py-16 sm:py-20",
+        "py-12 sm:py-16 lg:py-20",
         tone === "surface" && "bg-surface",
         tone === "navy" && "bg-navy-900 text-white",
         className,
@@ -71,8 +71,8 @@ export function SectionHeading({
   return (
     <div className={cx("max-w-2xl", center && "mx-auto text-center")}>
       {eyebrow && <Eyebrow className="mb-3">{eyebrow}</Eyebrow>}
-      <h2 className="text-3xl font-semibold leading-tight sm:text-4xl">{title}</h2>
-      {children && <div className="mt-4 space-y-3 text-lg leading-relaxed text-muted">{children}</div>}
+      <h2 className="text-[1.75rem] font-semibold leading-tight sm:text-4xl">{title}</h2>
+      {children && <div className="mt-4 space-y-3 text-base leading-relaxed text-muted sm:text-lg">{children}</div>}
     </div>
   );
 }
@@ -114,7 +114,7 @@ export function TextLink({ href, children }: { href: string; children: ReactNode
   return (
     <Link
       href={href}
-      className="group inline-flex items-center gap-1.5 font-display text-[0.95rem] font-medium text-navy-800 hover:text-sun-600"
+      className="group -my-2 inline-flex items-center gap-1.5 py-2 font-display text-[0.95rem] font-medium text-navy-800 hover:text-sun-600"
     >
       {children}
       <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -216,12 +216,12 @@ export function PageHero({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-brand-50 to-white pt-14 pb-12 sm:pt-20 sm:pb-16">
+    <section className="relative overflow-hidden bg-gradient-to-b from-brand-50 to-white pt-10 pb-8 sm:pt-16 sm:pb-12 lg:pt-20 lg:pb-16">
       <div aria-hidden className="absolute -top-24 right-[-10%] size-96 rounded-full bg-sun-400/15 blur-3xl" />
       <Container className="relative">
         {eyebrow && <Eyebrow className="mb-3">{eyebrow}</Eyebrow>}
-        <h1 className="max-w-3xl text-4xl font-semibold leading-[1.1] sm:text-5xl">{title}</h1>
-        {children && <div className="mt-5 max-w-2xl space-y-3 text-lg leading-relaxed text-muted">{children}</div>}
+        <h1 className="max-w-3xl text-[2.1rem] font-semibold leading-[1.1] sm:text-5xl">{title}</h1>
+        {children && <div className="mt-4 max-w-2xl space-y-3 text-base leading-relaxed text-muted sm:mt-5 sm:text-lg">{children}</div>}
       </Container>
     </section>
   );

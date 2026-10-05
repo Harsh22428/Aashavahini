@@ -27,7 +27,7 @@ export default async function ProgramPage(props: PageProps<"/programs/[slug]">) 
   return (
     <>
       <section className="bg-gradient-to-b from-brand-50 to-white">
-        <Container className="grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2">
+        <Container className="grid items-center gap-10 py-10 sm:py-16 lg:py-20 lg:grid-cols-2">
           <div>
             <TextLink href="/programs">All programs</TextLink>
             <div className="mt-6 flex items-center gap-3">

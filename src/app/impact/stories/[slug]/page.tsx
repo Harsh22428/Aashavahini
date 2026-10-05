@@ -20,7 +20,7 @@ export default async function StoryPage(props: PageProps<"/impact/stories/[slug]
 
   return (
     <>
-      <Container className="max-w-3xl py-14 sm:py-20">
+      <Container className="max-w-3xl py-10 sm:py-16 lg:py-20">
         <TextLink href="/impact#stories">All stories</TextLink>
         <Eyebrow className="mt-8">{story.programName}</Eyebrow>
         <h1 className="mt-3 text-4xl font-semibold leading-tight sm:text-5xl">{story.title}</h1>

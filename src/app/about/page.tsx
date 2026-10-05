@@ -26,11 +26,11 @@ export default function AboutPage() {
   return (
     <>
       <section className="bg-gradient-to-b from-brand-50 to-white">
-        <Container className="grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-2">
+        <Container className="grid items-center gap-8 py-10 sm:py-16 lg:grid-cols-2 lg:gap-10 lg:py-20">
           <div>
             <Eyebrow>About Us</Eyebrow>
-            <h1 className="mt-3 text-4xl font-semibold leading-tight sm:text-5xl">About Aashavahini Foundation</h1>
-            <div className="mt-5 space-y-4 text-lg leading-relaxed text-muted">
+            <h1 className="mt-3 text-[2.1rem] font-semibold leading-tight sm:text-5xl">About Aashavahini Foundation</h1>
+            <div className="mt-5 space-y-4 text-base sm:text-lg leading-relaxed text-muted">
               <p>
                 Aashavahini Foundation is a community-focused organisation working to create meaningful opportunities
                 for people and families facing everyday challenges.
@@ -51,15 +51,15 @@ export default function AboutPage() {
 
       <Section>
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-[2rem] bg-navy-900 p-8 text-white sm:p-10">
+          <div className="rounded-[2rem] bg-navy-900 p-6 text-white sm:p-10">
             <Eyebrow className="text-sun-400">Our Vision</Eyebrow>
-            <p className="mt-4 font-display text-2xl leading-snug font-medium text-white sm:text-[1.7rem]">
+            <p className="mt-4 font-display text-xl leading-snug font-medium text-white sm:text-[1.7rem]">
               A future where every person has the opportunity to live with dignity, learn, grow and thrive.
             </p>
           </div>
-          <div className="rounded-[2rem] bg-sun-50 p-8 sm:p-10">
+          <div className="rounded-[2rem] bg-sun-50 p-6 sm:p-10">
             <Eyebrow>Our Mission</Eyebrow>
-            <p className="mt-4 text-lg leading-relaxed text-navy-900">
+            <p className="mt-4 text-base leading-relaxed text-navy-900 sm:text-lg">
               To identify community needs and create practical, transparent and sustainable initiatives in education,
               healthcare, food and nutrition while bringing individuals, volunteers, donors and organisations together
               for meaningful social impact.
@@ -70,14 +70,16 @@ export default function AboutPage() {
 
       <Section tone="surface">
         <SectionHeading eyebrow="Our Values" title="What guides us" center />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {values.map(({ icon: I, title, text }) => (
-            <div key={title} className="rounded-3xl border border-line bg-white p-6 shadow-card">
-              <span className="grid size-12 place-items-center rounded-2xl bg-brand-50 text-navy-800">
+            <div key={title} className="flex gap-4 rounded-3xl border border-line bg-white p-5 shadow-card sm:block sm:p-6">
+              <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-navy-800">
                 <I aria-hidden className="size-6" />
               </span>
-              <h3 className="mt-5 text-lg font-semibold">{title}</h3>
-              <p className="mt-1.5 text-muted">{text}</p>
+              <div>
+                <h3 className="text-lg font-semibold sm:mt-5">{title}</h3>
+                <p className="mt-1 text-muted sm:mt-1.5">{text}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -85,15 +87,17 @@ export default function AboutPage() {
 
       <Section>
         <SectionHeading eyebrow="How We Work" title="Listen → Act → Document → Learn → Improve" center />
-        <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="mt-8 grid gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
           {how.map(({ icon: I, title, text }, i) => (
-            <li key={title} className="relative rounded-3xl border border-line bg-white p-6 text-center shadow-card">
-              <span className="absolute top-4 left-5 font-display text-sm font-bold text-line">0{i + 1}</span>
-              <span className="mx-auto grid size-14 place-items-center rounded-full bg-sun-50 text-sun-600">
+            <li key={title} className="relative flex items-center gap-4 rounded-3xl border border-line bg-white p-4 shadow-card sm:block sm:p-6 sm:text-center">
+              <span className="absolute top-4 left-5 hidden font-display text-sm font-bold text-line sm:block">0{i + 1}</span>
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-sun-50 text-sun-600 sm:mx-auto sm:size-14">
                 <I aria-hidden className="size-6" />
               </span>
-              <h3 className="mt-4 text-lg font-semibold">{title}</h3>
-              <p className="mt-1 text-sm text-muted">{text}</p>
+              <div>
+                <h3 className="text-lg font-semibold sm:mt-4">{i + 1}. {title}</h3>
+                <p className="mt-0.5 text-sm text-muted sm:mt-1">{text}</p>
+              </div>
             </li>
           ))}
         </ol>

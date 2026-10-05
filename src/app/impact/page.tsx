@@ -48,7 +48,7 @@ export default function ImpactPage() {
             ))}
           </dl>
         ) : (
-          <div className="mt-10 grid gap-6 rounded-[2rem] border border-dashed border-sun-400/60 bg-sun-50 p-8 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+          <div className="mt-8 grid gap-6 rounded-[2rem] border border-dashed border-sun-400/60 bg-sun-50 p-6 sm:mt-10 sm:p-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
             <div>
               <p className="font-display text-2xl font-semibold text-navy-900">Our journey is growing.</p>
               <p className="mt-3 text-lg text-muted">
@@ -77,7 +77,7 @@ export default function ImpactPage() {
             return (
               <article
                 key={p.slug}
-                className="grid gap-6 rounded-3xl border border-line bg-white p-6 shadow-card sm:p-8 lg:grid-cols-[1fr_2fr] lg:items-center"
+                className="grid gap-4 rounded-3xl border border-line bg-white p-5 shadow-card sm:gap-6 sm:p-8 lg:grid-cols-[1fr_2fr] lg:items-center"
               >
                 <div className="flex gap-4">
                   <span className={cx("w-1.5 shrink-0 rounded-full", a.bar)} />
@@ -86,14 +86,14 @@ export default function ImpactPage() {
                     <p className="mt-1 text-muted">{p.impactLabel}</p>
                   </div>
                 </div>
-                <ol className="grid gap-3 sm:grid-cols-3">
+                <ol className="grid grid-cols-3 gap-2 sm:gap-3">
                   {steps.map((s, i) => (
-                    <li key={s} className="relative rounded-2xl bg-surface p-4">
-                      <p className="flex items-center gap-2 font-display text-sm font-semibold text-navy-800">
+                    <li key={s} className="relative rounded-2xl bg-surface p-3 sm:p-4">
+                      <p className="flex items-center gap-2 font-display text-xs font-semibold text-navy-800 sm:text-sm">
                         {s}
                         {i < steps.length - 1 && <ArrowRight aria-hidden className="hidden size-4 text-sun-500 sm:block" />}
                       </p>
-                      <p className="mt-1 text-sm text-muted">Updates coming soon</p>
+                      <p className="mt-1 text-xs text-muted sm:text-sm">Coming soon</p>
                     </li>
                   ))}
                 </ol>

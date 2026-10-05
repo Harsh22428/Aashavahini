@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Loader2, Lock } from "lucide-react";
 import { supportOptions } from "@/content/programs";
 import {
@@ -33,6 +33,17 @@ export function DonateForm({ initialProgram, initialNeed }: { initialProgram?: s
 
   const amount = preset === "custom" ? Number(custom || 0) : preset;
 
+  // Phone sticky bar: show only while the summary card is still below the screen.
+  const summaryRef = useRef<HTMLElement>(null);
+  const [summaryBelow, setSummaryBelow] = useState(true);
+  useEffect(() => {
+    const el = summaryRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setSummaryBelow(!e.isIntersecting && e.boundingClientRect.top > 0));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setServerError(null);
@@ -41,7 +52,9 @@ export function DonateForm({ initialProgram, initialNeed }: { initialProgram?: s
     if (!v.ok) {
       setErrors(v.errors);
       const first = Object.keys(v.errors)[0];
-      document.querySelector<HTMLElement>(`[data-field="${first}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" });
+      document
+        .querySelector<HTMLElement>(`[data-field="${first}"]`)
+        ?.scrollIntoView({ block: "center", behavior: "smooth" });
       return;
     }
     setSending(true);
@@ -83,8 +96,12 @@ export function DonateForm({ initialProgram, initialNeed }: { initialProgram?: s
   });
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
-      <div className="space-y-6">
+    <form
+      onSubmit={submit}
+      noValidate
+      className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-8"
+    >
+      <div className="min-w-0 space-y-4 sm:space-y-6">
         {/* Step 1 */}
         <Step n={1} title="Choose where your contribution goes">
           {need && (
@@ -97,7 +114,12 @@ export function DonateForm({ initialProgram, initialNeed }: { initialProgram?: s
               </button>
             </div>
           )}
-          <div data-field="support" className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Program">
+          <div
+            data-field="support"
+            className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+            role="radiogroup"
+            aria-label="Program"
+          >
             {supportOptions.map((o) => (
               <Choice
                 key={o.value}
@@ -117,7 +139,12 @@ export function DonateForm({ initialProgram, initialNeed }: { initialProgram?: s
 
         {/* Step 2 */}
         <Step n={2} title="Donation frequency">
-          <div data-field="frequency" className="inline-flex rounded-full bg-surface p-1" role="radiogroup" aria-label="Frequency">
+          <div
+            data-field="frequency"
+            className="inline-flex rounded-full bg-surface p-1"
+            role="radiogroup"
+            aria-label="Frequency"
+          >
             {(["one-time", "monthly"] as const).map((f) => (
               <label
                 key={f}
@@ -126,7 +153,13 @@ export function DonateForm({ initialProgram, initialNeed }: { initialProgram?: s
                   frequency === f ? "bg-navy-800 text-white shadow-sm" : "text-navy-900",
                 )}
               >
-                <input type="radio" name="frequency" className="sr-only" checked={frequency === f} onChange={() => setFrequency(f)} />
+                <input
+                  type="radio"
+                  name="frequency"
+                  className="sr-only"
+                  checked={frequency === f}
+                  onChange={() => setFrequency(f)}
+                />
                 {f === "one-time" ? "One-time" : "Monthly"}
               </label>
             ))}
@@ -135,7 +168,12 @@ export function DonateForm({ initialProgram, initialNeed }: { initialProgram?: s
 
         {/* Step 3 */}
         <Step n={3} title="Choose amount">
-          <div data-field="amount" className="grid grid-cols-2 gap-3 sm:grid-cols-5" role="radiogroup" aria-label="Amount">
+          <div
+            data-field="amount"
+            className="grid grid-cols-3 gap-2 sm:grid-cols-5 sm:gap-3"
+            role="radiogroup"
+            aria-label="Amount"
+          >
             {presetAmounts.map((a) => (
               <AmountChip key={a} checked={preset === a} onChange={() => setPreset(a)} label={formatINR(a)} />
             ))}
@@ -166,11 +204,41 @@ export function DonateForm({ initialProgram, initialNeed }: { initialProgram?: s
 
         {/* Step 4 */}
         <Step n={4} title="Your details">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <Input label="Full Name" required k="fullName" error={errors.fullName} autoComplete="name" {...field("fullName")} />
-            <Input label="Email Address" required k="email" type="email" error={errors.email} autoComplete="email" {...field("email")} />
-            <Input label="Mobile Number" required k="mobile" type="tel" inputMode="numeric" error={errors.mobile} autoComplete="tel" {...field("mobile")} />
-            <Input label="City / State" k="cityState" error={errors.cityState} autoComplete="address-level2" {...field("cityState")} />
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <Input
+              label="Full Name"
+              required
+              k="fullName"
+              error={errors.fullName}
+              autoComplete="name"
+              {...field("fullName")}
+            />
+            <Input
+              label="Email Address"
+              required
+              k="email"
+              type="email"
+              error={errors.email}
+              autoComplete="email"
+              {...field("email")}
+            />
+            <Input
+              label="Mobile Number"
+              required
+              k="mobile"
+              type="tel"
+              inputMode="numeric"
+              error={errors.mobile}
+              autoComplete="tel"
+              {...field("mobile")}
+            />
+            <Input
+              label="City / State"
+              k="cityState"
+              error={errors.cityState}
+              autoComplete="address-level2"
+              {...field("cityState")}
+            />
             <Input
               label="PAN Number"
               hint="Optional — needed for tax-exemption receipts, where applicable."
@@ -180,7 +248,14 @@ export function DonateForm({ initialProgram, initialNeed }: { initialProgram?: s
               maxLength={10}
               {...field("pan")}
             />
-            <Input label="Address" hint="If required for receipt / documentation." k="address" error={errors.address} autoComplete="street-address" {...field("address")} />
+            <Input
+              label="Address"
+              hint="If required for receipt / documentation."
+              k="address"
+              error={errors.address}
+              autoComplete="street-address"
+              {...field("address")}
+            />
           </div>
         </Step>
 
@@ -199,7 +274,7 @@ export function DonateForm({ initialProgram, initialNeed }: { initialProgram?: s
       </div>
 
       {/* Summary */}
-      <aside className="lg:sticky lg:top-28 lg:self-start">
+      <aside ref={summaryRef} className="lg:sticky lg:top-28 lg:self-start">
         <div className="rounded-3xl bg-navy-900 p-6 text-white shadow-card sm:p-8">
           <h2 className="font-display text-lg font-semibold text-white">Your contribution</h2>
           <dl className="mt-5 space-y-3 text-sm">
@@ -209,7 +284,9 @@ export function DonateForm({ initialProgram, initialNeed }: { initialProgram?: s
               <dt className="text-white/60">Amount</dt>
               <dd className="mt-1 font-display text-4xl font-bold text-sun-400">
                 {amount >= 1 ? formatINR(amount) : "—"}
-                {frequency === "monthly" && amount >= 1 && <span className="text-base font-medium text-white/70"> / month</span>}
+                {frequency === "monthly" && amount >= 1 && (
+                  <span className="text-base font-medium text-white/70"> / month</span>
+                )}
               </dd>
             </div>
           </dl>
@@ -229,15 +306,47 @@ export function DonateForm({ initialProgram, initialNeed }: { initialProgram?: s
           </p>
         </div>
       </aside>
+
+      {/* Phone: keep the amount and donate button always in reach */}
+      <div
+        className={cx(
+          "fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 py-3 shadow-[0_-4px_16px_rgb(11_59_140/0.08)] backdrop-blur transition-transform duration-200 lg:hidden",
+          !summaryBelow && "translate-y-full",
+        )}
+        inert={!summaryBelow}
+      >
+        {serverError && (
+          <p role="alert" className="mx-auto mb-2 max-w-xl text-sm text-red-600">
+            {serverError}
+          </p>
+        )}
+        <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="truncate text-xs text-muted">{need ? needLabel(need) : supportLabel(support)}</p>
+            <p className="font-display text-xl font-bold text-navy-900">
+              {amount >= 1 ? formatINR(amount) : "—"}
+              {frequency === "monthly" && amount >= 1 && (
+                <span className="text-sm font-medium text-muted"> / month</span>
+              )}
+            </p>
+          </div>
+          <button type="submit" disabled={sending} className={buttonClass("primary", "shrink-0 px-5")}>
+            {sending && <Loader2 aria-hidden className="size-4 animate-spin" />}
+            DONATE
+          </button>
+        </div>
+      </div>
     </form>
   );
 }
 
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-3xl border border-line bg-white p-6 shadow-card sm:p-8">
+    <section className="rounded-3xl border border-line bg-white p-5 shadow-card sm:p-8">
       <h2 className="mb-5 flex items-center gap-3 text-lg font-semibold">
-        <span className="grid size-8 place-items-center rounded-full bg-sun-50 font-display text-sm text-sun-600">{n}</span>
+        <span className="grid size-8 place-items-center rounded-full bg-sun-50 font-display text-sm text-sun-600">
+          {n}
+        </span>
         {title}
       </h2>
       {children}
@@ -245,7 +354,19 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
   );
 }
 
-function Choice({ name, checked, onChange, title, hint }: { name: string; checked: boolean; onChange: () => void; title: string; hint: string }) {
+function Choice({
+  name,
+  checked,
+  onChange,
+  title,
+  hint,
+}: {
+  name: string;
+  checked: boolean;
+  onChange: () => void;
+  title: string;
+  hint: string;
+}) {
   return (
     <label
       className={cx(
@@ -264,7 +385,7 @@ function AmountChip({ checked, onChange, label }: { checked: boolean; onChange: 
   return (
     <label
       className={cx(
-        "cursor-pointer rounded-2xl border-2 py-3 text-center font-display font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500",
+        "cursor-pointer rounded-2xl border-2 py-3 text-center font-display text-[0.95rem] font-semibold sm:text-base transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-500",
         checked ? "border-sun-500 bg-sun-50 text-navy-900" : "border-line text-navy-800 hover:border-sun-400",
       )}
     >
@@ -276,7 +397,7 @@ function AmountChip({ checked, onChange, label }: { checked: boolean; onChange: 
 
 const inputCls = (error?: string) =>
   cx(
-    "w-full rounded-xl border bg-white px-4 py-3 text-[0.97rem] focus:outline-none focus:ring-4",
+    "w-full min-w-0 rounded-xl border bg-white px-4 py-3 text-base focus:outline-none focus:ring-4",
     error ? "border-red-400 focus:ring-red-100" : "border-line focus:border-brand-500 focus:ring-brand-50",
   );
 

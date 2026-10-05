@@ -17,8 +17,8 @@ const involveLinks = [
 export function Footer() {
   return (
     <footer className="bg-navy-950 text-white/80">
-      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-        <div>
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:py-14 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+        <div className="col-span-2 lg:col-span-1">
           <div className="flex items-center gap-3">
             <span className="rounded-2xl bg-white p-1.5">
               <Image src="/brand/logo-mark.png" alt="" width={44} height={44} />
@@ -54,16 +54,16 @@ export function Footer() {
           ))}
         </FooterCol>
 
-        <FooterCol title="Contact">
-          <li className="flex gap-2.5 text-sm">
+        <FooterCol title="Contact" className="col-span-2 lg:col-span-1">
+          <li className="flex gap-2.5 py-1.5 text-sm">
             <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-sun-400" />
             {site.contact.address}
           </li>
-          <li className="flex gap-2.5 text-sm">
+          <li className="flex gap-2.5 py-1.5 text-sm">
             <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-sun-400" />
             {site.contact.phone}
           </li>
-          <li className="flex gap-2.5 text-sm">
+          <li className="flex gap-2.5 py-1.5 text-sm">
             <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-sun-400" />
             {site.contact.email}
           </li>
@@ -80,11 +80,11 @@ export function Footer() {
   );
 }
 
-function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+function FooterCol({ title, className, children }: { title: string; className?: string; children: React.ReactNode }) {
   return (
-    <div>
+    <div className={className}>
       <h2 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-white">{title}</h2>
-      <ul className="mt-4 space-y-2.5">{children}</ul>
+      <ul className="mt-3 space-y-0.5">{children}</ul>
     </div>
   );
 }
@@ -92,7 +92,7 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
 function FooterLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="text-sm text-white/70 transition-colors hover:text-sun-400">
+      <Link href={href} className="inline-block py-1.5 text-sm text-white/70 transition-colors hover:text-sun-400">
         {children}
       </Link>
     </li>

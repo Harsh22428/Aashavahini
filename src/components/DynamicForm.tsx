@@ -96,7 +96,7 @@ export function DynamicForm({ def }: { def: FormDef }) {
   }
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} noValidate className="rounded-3xl border border-line bg-white p-6 shadow-card sm:p-10">
+    <form ref={formRef} onSubmit={onSubmit} noValidate className="relative min-w-0 rounded-3xl border border-line bg-white p-5 shadow-card sm:p-10">
       <p className="mb-6 text-sm text-muted">
         Fields marked <span className="text-sun-600">*</span> are required.
       </p>
@@ -122,7 +122,7 @@ export function DynamicForm({ def }: { def: FormDef }) {
                 {section.title}
               </legend>
             )}
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               {section.fields
                 .filter((f) => isVisible(f, values))
                 .map((f) => (
@@ -165,7 +165,7 @@ function Row({ label, value, strong }: { label: string; value: string; strong?: 
 
 const inputClass = (error?: string) =>
   cx(
-    "w-full rounded-xl border bg-white px-4 py-3 text-[0.97rem] text-ink placeholder:text-muted/60 transition-colors focus:outline-none focus:ring-4",
+    "w-full min-w-0 rounded-xl border bg-white px-4 py-3 text-base text-ink placeholder:text-muted/60 transition-colors focus:outline-none focus:ring-4",
     error ? "border-red-400 focus:ring-red-100" : "border-line focus:border-brand-500 focus:ring-brand-50",
   );
 

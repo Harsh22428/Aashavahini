@@ -19,7 +19,7 @@ const info = [
 export default function ContactPage() {
   return (
     <div className="bg-gradient-to-b from-brand-50 via-white to-white">
-      <Container className="grid gap-10 py-14 sm:py-20 lg:grid-cols-[1fr_1.5fr] lg:gap-14">
+      <Container className="grid grid-cols-1 gap-8 py-10 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-14 lg:py-20">
         <div>
           <Eyebrow>Contact Us</Eyebrow>
           <h1 className="mt-3 text-4xl font-semibold sm:text-5xl">Let&apos;s Connect</h1>
@@ -27,7 +27,7 @@ export default function ContactPage() {
             Whether you want to support our work, volunteer, explore a partnership or simply learn more about
             Aashavahini Foundation, we&apos;d be happy to hear from you.
           </p>
-          <ul className="mt-10 space-y-4">
+          <ul className="mt-8 space-y-3">
             {info.map(({ icon: I, label, value }) => (
               <li key={label} className="flex gap-4 rounded-2xl border border-line bg-white p-5">
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-sun-50 text-sun-600">
