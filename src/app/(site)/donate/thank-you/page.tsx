@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { HeartHandshake, Info } from "lucide-react";
-import { formatINR, needLabel, supportLabel } from "@/lib/donation";
+import { HeartHandshake } from "lucide-react";
+import { formatINR } from "@/lib/donation";
 import { ButtonLink, Container } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -16,11 +16,16 @@ export default async function ThankYouPage(props: PageProps<"/donate/thank-you">
   };
 
   const amount = Number(get("amount"));
-  const paid = get("status") === "paid";
+  const verified = get("status") === "verified";
   const date = new Intl.DateTimeFormat("en-IN", { dateStyle: "long", timeZone: "Asia/Kolkata" }).format(new Date());
   const rows = [
-    ["Donation Amount", Number.isFinite(amount) && amount > 0 ? formatINR(amount) + (get("frequency") === "monthly" ? " / month" : "") : "—"],
-    ["Supported Program", needLabel(get("need")) ?? supportLabel(get("program"))],
+    [
+      "Donation Amount",
+      Number.isFinite(amount) && amount > 0
+        ? formatINR(amount) + (get("frequency") === "monthly" ? " / month" : "")
+        : "—",
+    ],
+    ["Supporting", get("supporting").slice(0, 80) || "—"],
     ["Reference ID", get("ref") || "—"],
     ["Date", date],
   ];
@@ -43,13 +48,10 @@ export default async function ThankYouPage(props: PageProps<"/donate/thank-you">
           ))}
         </dl>
 
-        {!paid && (
-          <p className="mt-6 flex gap-3 rounded-2xl bg-brand-50 p-4 text-left text-sm leading-relaxed text-navy-900">
-            <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-500" />
-            Our secure online payment is being set up. We&apos;ve recorded your contribution and our team will contact you
-            shortly to help you complete it. A receipt will be issued once payment is received, where applicable.
-          </p>
-        )}
+        <p className="mt-6 text-sm text-muted">
+          {verified ? "Your donation is confirmed." : "We'll email you a confirmation."} A receipt will be issued where
+          applicable.
+        </p>
 
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <ButtonLink href="/impact" variant="secondary" arrow>

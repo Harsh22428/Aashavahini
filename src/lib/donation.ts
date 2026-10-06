@@ -26,6 +26,9 @@ export const supportLabel = (value: string) =>
 
 export const needLabel = (slug?: string) => sponsorNeeds.find((n) => n.slug === slug)?.title;
 
+/** Fixed price of a Sponsor-a-Need item, when the Foundation has set one. */
+export const needAmount = (slug?: string) => sponsorNeeds.find((n) => n.slug === slug)?.amount ?? null;
+
 export const formatINR = (n: number) =>
   new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
 

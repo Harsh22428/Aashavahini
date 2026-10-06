@@ -1,6 +1,7 @@
 import "server-only";
 import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
+import { LOCAL_DATA_DIR } from "./local-data";
 
 const SUPABASE_URL = process.env.SUPABASE_URL;
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -14,9 +15,9 @@ export function makeReference(code: string) {
 
 /**
  * Saves a row to Supabase when configured, otherwise appends to a local
- * JSONL file (development only — serverless hosts have a read-only disk).
+ * JSONL file in LOCAL_DATA_DIR (development only — serverless hosts have a read-only disk).
  */
-export async function saveRow(table: "submissions" | "donations", row: Record<string, unknown>) {
+export async function saveRow(table: "submissions", row: Record<string, unknown>) {
   if (SUPABASE_URL && SUPABASE_KEY) {
     const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
       method: "POST",
@@ -36,10 +37,9 @@ export async function saveRow(table: "submissions" | "donations", row: Record<st
     throw new Error("Storage is not configured: set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.");
   }
 
-  const dir = path.join(process.cwd(), "data");
-  await mkdir(dir, { recursive: true });
+  await mkdir(LOCAL_DATA_DIR, { recursive: true });
   await appendFile(
-    path.join(dir, `${table}.jsonl`),
+    path.join(LOCAL_DATA_DIR, `${table}.jsonl`),
     JSON.stringify({ ...row, created_at: new Date().toISOString() }) + "\n",
   );
 }
