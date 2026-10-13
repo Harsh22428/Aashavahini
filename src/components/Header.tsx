@@ -8,20 +8,10 @@ import { Menu, X } from "lucide-react";
 import { mainNav } from "@/content/site";
 import { buttonClass, cx } from "./ui";
 
-export function Logo({ compact }: { compact?: boolean }) {
+export function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="Aashavahini Foundation — Home">
-      <Image src="/brand/logo-mark.png" alt="" width={48} height={48} className="size-11 sm:size-12" priority />
-      <span className="flex flex-col leading-none">
-        <span className="font-display text-xl font-bold tracking-tight text-navy-800 sm:text-[1.35rem]">
-          Aashavahini
-        </span>
-        {!compact && (
-          <span className="mt-1 font-display text-[0.62rem] font-semibold tracking-[0.3em] text-sun-600">
-            FOUNDATION
-          </span>
-        )}
-      </span>
+    <Link href="/" className="flex shrink-0 items-center" aria-label="Aashavahini Foundation — Home">
+      <Image src="/brand/logo-lockup.png" alt="" width={966} height={752} className="h-16 w-auto" priority />
     </Link>
   );
 }

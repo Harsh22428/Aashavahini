@@ -25,7 +25,7 @@ export default async function StoryPage(props: PageProps<"/impact/stories/[slug]
         <Eyebrow className="mt-8">{story.programName}</Eyebrow>
         <h1 className="mt-3 text-4xl font-semibold leading-tight sm:text-5xl">{story.title}</h1>
         <p className="mt-5 text-xl leading-relaxed text-muted">{story.excerpt}</p>
-        <Photo caption={story.photo} tone="sun" priority className="mt-10 aspect-[16/9]" />
+        <Photo src={story.image} caption={story.photo} tone="sun" priority className="mt-10 aspect-[16/9]" />
 
         <div className="mt-10 space-y-5 text-lg leading-relaxed text-ink">
           {story.body.length > 0 ? (

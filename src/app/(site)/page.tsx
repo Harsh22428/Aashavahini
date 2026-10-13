@@ -12,6 +12,25 @@ const pillars = [
   { icon: Soup, title: "Food & Nutrition", text: "Helping families access essential food and nutritional support." },
 ];
 
+const heroPhotos = {
+  study: {
+    src: "/images/education-reading-circle.jpg",
+    caption: "A volunteer reading a picture book with a circle of children beside a blackboard",
+  },
+  volunteers: {
+    src: "/images/education-craft-activity.jpg",
+    caption: "Children and a volunteer painting a small model house together under a tree",
+  },
+  health: {
+    src: "/images/health-camp.jpg",
+    caption: "Doctors checking patients at a community health camp",
+  },
+  food: {
+    src: "/images/food-distribution-van.jpg",
+    caption: "A volunteer serving rice from a food distribution van to a waiting queue",
+  },
+};
+
 export default function Home() {
   return (
     <>
@@ -37,20 +56,20 @@ export default function Home() {
 
           {/* Phone & tablet: compact grid of photos */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:hidden">
-            <Photo caption="Children studying" tone="navy" className="aspect-square sm:aspect-[3/4]" />
-            <Photo caption="Volunteers with children" tone="brand" className="aspect-square sm:aspect-[3/4]" />
-            <Photo caption="Health activity" tone="sun" className="aspect-square sm:aspect-[3/4]" />
-            <Photo caption="Food distribution" tone="sun" className="aspect-square sm:aspect-[3/4]" />
+            <Photo {...heroPhotos.study} tone="navy" className="aspect-square sm:aspect-[3/4]" />
+            <Photo {...heroPhotos.volunteers} tone="brand" className="aspect-square sm:aspect-[3/4]" />
+            <Photo {...heroPhotos.health} tone="sun" className="aspect-square sm:aspect-[3/4]" />
+            <Photo {...heroPhotos.food} tone="sun" className="aspect-square sm:aspect-[3/4]" />
           </div>
 
           {/* Laptop: collage */}
           <div className="hidden grid-cols-2 gap-4 lg:grid">
-            <Photo caption="Children studying" tone="navy" priority className="aspect-[4/5]" />
+            <Photo {...heroPhotos.study} tone="navy" priority className="aspect-[4/5]" />
             <div className="grid gap-3 pt-10 sm:gap-4">
-              <Photo caption="Volunteers with children" tone="brand" className="aspect-square" />
-              <Photo caption="Health activity" tone="sun" className="aspect-[4/3]" />
+              <Photo {...heroPhotos.volunteers} tone="brand" className="aspect-square" />
+              <Photo {...heroPhotos.health} tone="sun" className="aspect-[4/3]" />
             </div>
-            <Photo caption="Food distribution" tone="sun" className="col-span-2 aspect-[21/9]" />
+            <Photo {...heroPhotos.food} tone="sun" className="col-span-2 aspect-[21/9]" />
           </div>
         </Container>
       </section>
@@ -83,7 +102,13 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <Photo caption="A natural community interaction" tone="brand" className="hidden aspect-[4/3] sm:flex lg:h-full lg:aspect-auto lg:min-h-[28rem]" />
+          <Photo
+            src="/images/community-girl-smiling.jpg"
+            caption="A smiling girl holding her schoolbooks while a volunteer talks with children and a mother behind her"
+            tone="brand"
+            className="hidden aspect-[4/3] sm:flex lg:h-full lg:aspect-auto lg:min-h-[28rem]"
+            imgClassName="object-[30%_center]"
+          />
         </div>
       </Section>
 

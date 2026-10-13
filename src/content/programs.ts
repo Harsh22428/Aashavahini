@@ -10,7 +10,9 @@ export type Program = {
   summary: string;
   intro: string[];
   workOn: string[];
+  /** Describes the photo: placeholder caption, and alt text once `image` is set. */
   photo: string;
+  image?: string;
   impactLabel: string;
 };
 
@@ -35,7 +37,8 @@ export const programs: Program[] = [
       "Community distribution",
       "Emergency support",
     ],
-    photo: "Food distribution · family support · community kitchen",
+    photo: "Volunteers serving a cooked meal to an elderly woman at a community food distribution",
+    image: "/images/food-serving.jpg",
     impactLabel: "Food & nutrition initiatives",
   },
   {
@@ -58,7 +61,8 @@ export const programs: Program[] = [
       "Preventive care",
       "Community health initiatives",
     ],
-    photo: "Health worker interacting with community members",
+    photo: "A doctor listening to a young girl's heartbeat at a community health camp",
+    image: "/images/health-checkup.jpg",
     impactLabel: "Health & medical support",
   },
   {
@@ -81,7 +85,8 @@ export const programs: Program[] = [
       "Educational support",
       "Career & learning guidance",
     ],
-    photo: "Children studying · computer learning · volunteer teaching",
+    photo: "Children raising their hands in an open-air class as a volunteer writes the alphabet on a blackboard",
+    image: "/images/education-outdoor-class.jpg",
     impactLabel: "Education & digital learning",
   },
 ];

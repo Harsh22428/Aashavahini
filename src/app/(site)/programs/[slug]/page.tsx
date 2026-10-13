@@ -47,7 +47,7 @@ export default async function ProgramPage(props: PageProps<"/programs/[slug]">) 
               </ButtonLink>
             </div>
           </div>
-          <Photo caption={program.photo} tone={a.tone} priority className="aspect-[4/3]" />
+          <Photo src={program.image} caption={program.photo} tone={a.tone} priority className="aspect-[4/3]" />
         </Container>
       </section>
 

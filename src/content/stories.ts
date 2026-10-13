@@ -6,7 +6,9 @@ export type Story = {
   program: ProgramSlug;
   programName: string;
   excerpt: string;
+  /** Describes the photo: placeholder caption, and alt text once `image` is set. */
   photo: string;
+  image?: string;
   /** Leave empty until the story is documented and consent is recorded. */
   body: string[];
 };
@@ -19,7 +21,8 @@ export const stories: Story[] = [
     programName: "Jeevan Dhara",
     excerpt:
       "A glimpse into how community support helped a family during a difficult period.",
-    photo: "Food support activity",
+    photo: "A volunteer serving a meal to families and children gathered in a village courtyard",
+    image: "/images/food-community-meal.jpg",
     body: [],
   },
   {
@@ -29,7 +32,8 @@ export const stories: Story[] = [
     programName: "Swasth Saathi",
     excerpt:
       "How a community health initiative helped connect people with basic healthcare support.",
-    photo: "Community health activity",
+    photo: "Doctors checking patients at a community health camp",
+    image: "/images/health-camp.jpg",
     body: [],
   },
   {
@@ -39,7 +43,8 @@ export const stories: Story[] = [
     programName: "Shiksha Har Ghar",
     excerpt:
       "A story of learning, opportunity and the power of access to education.",
-    photo: "Children learning together",
+    photo: "Two smiling girls with their arms around each other, holding school notebooks",
+    image: "/images/education-two-friends.jpg",
     body: [],
   },
 ];

@@ -25,7 +25,7 @@ With no Supabase keys set, form submissions and payments are saved to a local fo
 | Impact numbers (only verified ones) | `metrics` in `src/app/impact/page.tsx` |
 | Brand colours and fonts | `src/app/globals.css` |
 
-**Photos:** put real, consented photos in `public/images/` and pass `src="/images/…"` to the `<Photo>` component where a placeholder currently appears (each placeholder names the photo it expects).
+**Photos:** the images currently in `public/images/` are AI-generated illustrations, so `<Photo>` labels them "Representative image". To replace one with a real, consented photo, swap the file (or `src`) and add the `real` prop to drop the label. Story pages still show placeholders until real photos arrive (each placeholder names the photo it expects).
 
 ## Going live
 

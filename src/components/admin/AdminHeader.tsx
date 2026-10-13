@@ -19,8 +19,7 @@ export function AdminHeader({ active }: { active: string }) {
     <header className="border-b border-line bg-white">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 sm:gap-6 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Aashavahini Foundation — website">
-          <Image src="/brand/logo-mark.png" alt="" width={40} height={40} className="size-10" />
-          <span className="hidden font-display text-xl font-bold text-navy-800 sm:inline">Aashavahini</span>
+          <Image src="/brand/logo-lockup.png" alt="" width={966} height={752} className="h-13 w-auto" />
         </Link>
         <span className="hidden rounded-full bg-navy-800 px-2.5 py-0.5 text-xs font-semibold text-white sm:inline">
           Admin

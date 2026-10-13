@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 };
 
 const info = [
-  { icon: MapPin, label: "Office", value: `${site.name}\n${site.contact.address}` },
-  { icon: Phone, label: "Phone", value: site.contact.phone },
-  { icon: Mail, label: "Email", value: site.contact.email },
+  { icon: MapPin, label: "Office", value: `${site.name}\n${site.contact.address}`, href: undefined },
+  { icon: Phone, label: "Phone", value: site.contact.phone, href: site.contact.phoneHref },
+  { icon: Mail, label: "Email", value: site.contact.email, href: `mailto:${site.contact.email}` },
 ];
 
 export default function ContactPage() {
@@ -28,14 +28,20 @@ export default function ContactPage() {
             Aashavahini Foundation, we&apos;d be happy to hear from you.
           </p>
           <ul className="mt-8 space-y-3">
-            {info.map(({ icon: I, label, value }) => (
+            {info.map(({ icon: I, label, value, href }) => (
               <li key={label} className="flex gap-4 rounded-2xl border border-line bg-white p-5">
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-sun-50 text-sun-600">
                   <I aria-hidden className="size-5" />
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="font-display text-sm font-semibold text-navy-900">{label}</p>
-                  <p className="mt-0.5 whitespace-pre-line text-muted">{value}</p>
+                  {href ? (
+                    <a href={href} className="mt-0.5 block break-all text-muted hover:text-sun-600">
+                      {value}
+                    </a>
+                  ) : (
+                    <p className="mt-0.5 whitespace-pre-line text-muted">{value}</p>
+                  )}
                 </div>
               </li>
             ))}

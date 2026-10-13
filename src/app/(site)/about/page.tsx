@@ -45,7 +45,13 @@ export default function AboutPage() {
               hope’. <span className="italic">Flowing Hope, Uplifting Lives.</span>
             </p>
           </div>
-          <Photo caption="Volunteers and community members together" tone="brand" priority className="aspect-[4/3]" />
+          <Photo
+            src="/images/food-community-meal.jpg"
+            caption="A volunteer serving a meal to families and children gathered in a village courtyard"
+            tone="brand"
+            priority
+            className="aspect-[4/3]"
+          />
         </Container>
       </section>
 

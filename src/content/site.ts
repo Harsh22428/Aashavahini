@@ -4,11 +4,11 @@ export const site = {
   tagline: "Flowing Hope, Uplifting Lives",
   description:
     "Aashavahini Foundation works with communities to support essential needs in education, healthcare, food and nutrition, while creating pathways towards a better and more dignified future.",
-  // TODO: replace with official details
   contact: {
-    address: "[Official Address]",
-    phone: "[Official Number]",
-    email: "[Official Email]",
+    address: "Plot No. 37, 38, Sanatan Nagar, Chinhat, Amraigaon,\nLucknow, Uttar Pradesh 226028, India",
+    phone: "+91 81272 63392",
+    phoneHref: "tel:+918127263392",
+    email: "aashavahini.foundation@gmail.com",
   },
   social: [] as { label: string; href: string }[],
 };

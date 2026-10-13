@@ -19,17 +19,9 @@ export function Footer() {
     <footer className="bg-navy-950 text-white/80">
       <Container className="grid grid-cols-2 gap-x-6 gap-y-10 py-12 sm:py-14 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
         <div className="col-span-2 lg:col-span-1">
-          <div className="flex items-center gap-3">
-            <span className="rounded-2xl bg-white p-1.5">
-              <Image src="/brand/logo-mark.png" alt="" width={44} height={44} />
-            </span>
-            <span className="leading-none">
-              <span className="block font-display text-xl font-bold text-white">Aashavahini</span>
-              <span className="mt-1 block font-display text-[0.62rem] font-semibold tracking-[0.3em] text-sun-400">
-                FOUNDATION
-              </span>
-            </span>
-          </div>
+          <span className="inline-block rounded-2xl bg-white px-4 py-3">
+            <Image src="/brand/logo-lockup.png" alt={site.name} width={966} height={752} className="h-24 w-auto" />
+          </span>
           <p className="mt-4 font-display italic text-sun-400">{site.tagline}</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/60">
             Working with communities for healthier, educated and empowered lives.
@@ -57,15 +49,19 @@ export function Footer() {
         <FooterCol title="Contact" className="col-span-2 lg:col-span-1">
           <li className="flex gap-2.5 py-1.5 text-sm">
             <MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-sun-400" />
-            {site.contact.address}
+            <span className="whitespace-pre-line">{site.contact.address}</span>
           </li>
           <li className="flex gap-2.5 py-1.5 text-sm">
             <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-sun-400" />
-            {site.contact.phone}
+            <a href={site.contact.phoneHref} className="transition-colors hover:text-sun-400">
+              {site.contact.phone}
+            </a>
           </li>
           <li className="flex gap-2.5 py-1.5 text-sm">
             <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-sun-400" />
-            {site.contact.email}
+            <a href={`mailto:${site.contact.email}`} className="break-all transition-colors hover:text-sun-400">
+              {site.contact.email}
+            </a>
           </li>
           <FooterLink href="/contact">Send us a message</FooterLink>
         </FooterCol>

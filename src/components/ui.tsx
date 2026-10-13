@@ -125,26 +125,46 @@ export function TextLink({ href, children }: { href: string; children: ReactNode
 /**
  * Real, consented community photos go in /public/images. Until then this shows
  * a branded placeholder that names the photo it should be replaced with.
+ *
+ * The current images are AI-generated illustrations, so they carry a
+ * "Representative image" label. Pass `real` once a slot holds an actual photo.
  */
 export function Photo({
   src,
   alt,
   caption,
   className,
+  imgClassName,
   tone = "brand",
   priority,
+  real,
 }: {
   src?: string;
   alt?: string;
   caption: string;
   className?: string;
+  /** e.g. an object-position class when the default centre crop cuts the subject */
+  imgClassName?: string;
   tone?: "brand" | "sun" | "navy";
   priority?: boolean;
+  real?: boolean;
 }) {
   if (src) {
     return (
       <div className={cx("relative overflow-hidden rounded-3xl bg-surface", className)}>
-        <Image src={src} alt={alt ?? caption} fill priority={priority} className="object-cover" sizes="(min-width: 1024px) 50vw, 100vw" />
+        <Image
+          src={src}
+          alt={alt ?? caption}
+          fill
+          priority={priority}
+          className={cx("object-cover", imgClassName)}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+        />
+        {!real && (
+          <span className="absolute bottom-2 left-2 rounded-full bg-navy-950/60 px-2 py-0.5 text-[0.62rem] font-medium tracking-wide text-white/90">
+            Representative image
+          </span>
+        )}
       </div>
     );
   }

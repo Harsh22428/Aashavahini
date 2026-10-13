@@ -12,7 +12,7 @@ export function ProgramFeature({ program, flip }: { program: Program; flip?: boo
       id={program.slug}
       className="grid scroll-mt-24 items-center gap-6 rounded-[2rem] border border-line bg-white p-4 shadow-card sm:gap-8 sm:p-8 lg:grid-cols-2 lg:gap-12"
     >
-      <Photo caption={program.photo} tone={a.tone} className={cx("aspect-[4/3]", flip && "lg:order-2")} />
+      <Photo src={program.image} caption={program.photo} tone={a.tone} className={cx("aspect-[4/3]", flip && "lg:order-2")} />
       <div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <span className="font-display text-4xl font-bold text-line">{program.number}</span>
@@ -44,7 +44,7 @@ export function ProgramCard({ program }: { program: Program }) {
       href={`/programs/${program.slug}`}
       className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-card transition-shadow hover:shadow-card-hover"
     >
-      <Photo caption={program.photo} tone={a.tone} className="aspect-[16/10] rounded-none border-0" />
+      <Photo src={program.image} caption={program.photo} tone={a.tone} className="aspect-[16/10] rounded-none border-0" />
       <div className="flex flex-1 flex-col p-6">
         <span className={cx("self-start rounded-full px-3 py-1 text-xs font-semibold", a.chip)}>{program.focus}</span>
         <h3 className="mt-3 text-xl font-semibold">{program.name}</h3>
@@ -63,7 +63,7 @@ export function StoryCard({ story }: { story: Story }) {
       href={`/impact/stories/${story.slug}`}
       className="group flex flex-col overflow-hidden rounded-3xl border border-line bg-white shadow-card transition-shadow hover:shadow-card-hover"
     >
-      <Photo caption={story.photo} tone="sun" className="aspect-[16/10] rounded-none border-0" />
+      <Photo src={story.image} caption={story.photo} tone="sun" className="aspect-[16/10] rounded-none border-0" />
       <div className="flex flex-1 flex-col p-6">
         <p className="text-xs font-semibold uppercase tracking-wider text-sun-600">{story.programName}</p>
         <h3 className="mt-2 text-xl font-semibold">{story.title}</h3>
